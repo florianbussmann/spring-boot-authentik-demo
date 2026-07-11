@@ -4,5 +4,19 @@ server:
 spring:
   application:
     name: spring-boot-authentik-demo
-
-  
+  security:
+    oauth2:
+      client:
+        registration:
+          authentik:
+            client-id: <client-id>
+            client-secret: <client-secret>
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          authentik:
+            issuer-uri: https://authentik.<issuer-host>/application/o/spring-boot-authentik-demo/

@@ -1,5 +1,18 @@
 # spring-boot-authentik-demo
 
+Demonstrates usage of `spring-boot-starter-security` with OAuth2 e.g. using [authentik](https://goauthentik.io/) to secure parts of your [Spring Boot](https://spring.io/projects/spring-boot) application.
+
+## Configuration
+
+Register new application with OAuth2/OpenID provider in your authentik instance with standard scopes: 
+- openid
+- profile
+- email
+
+Then set the OAuth2 configuration parameters in [src/main/resources/application.yaml](src/main/resources/application.yaml).
+
+Routes except `/secure/*` are served to the public. Visit `http://localhost:8080/secure/me` to check the authentication flow and it should return your user claims.
+
 ### Reference Documentation
 For further reference, please consider the following sections:
 
